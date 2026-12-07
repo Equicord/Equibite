@@ -108,6 +108,10 @@ const BrowseSections: BrowseSection[] = [
 
 const NavItems: NavItem[] = [
     {
+        text: "News",
+        href: "/news",
+    },
+    {
         text: "Team",
         href: "/team",
     },

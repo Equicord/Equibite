@@ -7,6 +7,10 @@ export const PAGES: Record<string, PageInfo> = {
         title: "Meet the Team",
         description: "The amazing people behind Equicord.",
     },
+    news: {
+        title: "News",
+        description: "Announcements and updates from the Equicord team.",
+    },
     projects: {
         title: "Projects",
         description: "Browse the active repositories maintained by the Equicord organisation.",
