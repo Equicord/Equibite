@@ -17,11 +17,11 @@ import { infoEmbed } from "./pages";
 const getPluginSource = ({ filePath, isModified }: Plugin) => {
     const lower = filePath.toLowerCase();
 
-    if (isModified) return { name: "Modified", icon: "/assets/icons/equicord/modified.webp", color: 0xA175FF };
-    if (lower.startsWith("src/equicordplugins")) return { name: "Equicord", icon: "/assets/icons/equicord/icon.png", color: 0x2197FF };
-    if (lower.startsWith("src/plugins")) return { name: "Vencord", icon: "/assets/icons/vencord/icon.webp", color: 0xDD7878 };
+    if (isModified) return { name: "Modified", icon: "/assets/icons/modified.webp", color: 0xA175FF };
+    if (lower.startsWith("src/equicordplugins")) return { name: "Equicord", icon: "/assets/favicon.png", color: 0x2197FF };
+    if (lower.startsWith("src/plugins")) return { name: "Vencord", icon: "/assets/icons/vencord.webp", color: 0xDD7878 };
 
-    return { name: "Unknown", icon: "/assets/icons/misc/userplugin.webp", color: DEFAULT_ACCENT };
+    return { name: "Unknown", icon: "/assets/icons/userplugin.webp", color: DEFAULT_ACCENT };
 };
 
 export async function pluginsEmbed() {

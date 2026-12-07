@@ -181,7 +181,7 @@ export default function Navbar() {
 
     const logoSrc =
         Math.random() < 1 / 1_000_000
-            ? "/assets/icons/equicord/icon-old.png"
+            ? "/assets/icons/equicord-old.png"
             : "/assets/favicon.png";
 
     return (

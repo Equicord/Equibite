@@ -50,10 +50,10 @@ interface PluginSourceProps {
 }
 
 const pluginIcons: Record<PluginSource, string> = {
-    [PluginSource.Equicord]: "/assets/icons/equicord/icon.png",
-    [PluginSource.Vencord]: "/assets/icons/vencord/icon.webp",
-    [PluginSource.Modified]: "/assets/icons/equicord/modified.webp",
-    [PluginSource.Unknown]: "/assets/icons/misc/userplugin.webp",
+    [PluginSource.Equicord]: "/assets/favicon.png",
+    [PluginSource.Vencord]: "/assets/icons/vencord.webp",
+    [PluginSource.Modified]: "/assets/icons/modified.webp",
+    [PluginSource.Unknown]: "/assets/icons/userplugin.webp",
 };
 
 export function PluginSourceIcon({ size, source }: PluginSourceProps) {
