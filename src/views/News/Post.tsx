@@ -89,6 +89,7 @@ export default async function Post({ slug }: { slug: string; }) {
                 </span>
             </div>
 
+            {frontmatter.cover && <PostImage src={frontmatter.cover} alt="" />}
             {frontmatter.images === "top" && gallery}
             <article className="flex flex-col gap-4">{content}</article>
             {frontmatter.images === "bottom" && gallery}

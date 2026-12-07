@@ -1,6 +1,5 @@
 import PageBootstrap from "@components/PageBootstrap";
 import { Newspaper } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 import type { NewsPost } from "@/types";
@@ -22,19 +21,8 @@ export default function News({ posts }: { posts: NewsPost[]; }) {
                         <Link
                             key={post.slug}
                             href={`/news/${post.slug}`}
-                            className="flex flex-col overflow-hidden rounded-xl border border-neutral-800 bg-linear-to-br from-neutral-900 to-neutral-950 transition-transform active:scale-[.98]"
+                            className="flex flex-col rounded-xl border border-neutral-800 bg-linear-to-br from-neutral-900 to-neutral-950 transition-transform active:scale-[.98]"
                         >
-                            {post.cover && (
-                                <Image
-                                    src={post.cover}
-                                    alt=""
-                                    width={0}
-                                    height={0}
-                                    sizes="100vw"
-                                    className="aspect-video w-full object-cover"
-                                    unoptimized
-                                />
-                            )}
                             <div className="flex flex-col gap-2 p-6">
                                 <span className="text-xs font-medium text-neutral-400">
                                     {new Date(post.date).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" })}

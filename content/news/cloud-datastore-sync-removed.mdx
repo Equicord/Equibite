@@ -1,0 +1,14 @@
+---
+title: "Cloud no longer syncs plugin data"
+description: "DataStore data is no longer synced, and how to export it yourself"
+date: 2025-12-04
+author: ["848339671629299742", "134050421315469313"]
+---
+
+Starting with the latest Equicord release, cloud no longer syncs DataStore data, the extra data plugins store. For example, BetterSessions sessions won't sync. It was removed to avoid overloading the server's disk, and because it was making syncs fail most of the time, whether the DataStore was above or below the sync limit. It may come back in the future, but for now consider it gone.
+
+Cloud still has your DataStore and everything else from your previous sync until a new sync overwrites it. Exporting is unaffected, this only changes cloud syncing.
+
+To export saves and small configs from your enabled plugins, go to **Backup & Restore** and click **Export DataStores**, the rightmost button. **Export Settings** still includes everything.
+
+![Backup and Restore export buttons](/news/cloud-datastore-sync-removed/export-datastores.png)

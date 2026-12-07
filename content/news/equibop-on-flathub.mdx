@@ -1,0 +1,25 @@
+---
+title: "Equibop is now on Flathub"
+description: "Install Equibop from Flathub, plus system-wide mute and deafen on Linux"
+date: 2024-10-15
+cover: /news/equibop-on-flathub/cover.png
+---
+
+The wait is over. Equibop is now on [Flathub](https://flathub.org/apps/io.github.equicord.equibop). Install it with:
+
+```bash
+flatpak install io.github.equicord.equibop
+```
+
+If you don't have the Flathub repo set up, follow the [setup guide](https://flathub.org/setup).
+
+## System-wide mute and deafen on Linux
+
+We've merged a [PR from Vesktop](https://github.com/Vencord/Vesktop/pull/609) that lets Linux users set a custom keybind to toggle mute and deafen system-wide. You can also toggle them from the command line:
+
+- `equibop --toggle-deafen` toggles deafen
+- `equibop --toggle-mic` toggles your mic
+
+This will be in the next release.
+
+*The Flathub ID has since changed to `org.equicord.equibop`, see [Equibop v3](/news/equibop-v3).*
