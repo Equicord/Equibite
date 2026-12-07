@@ -1,13 +1,13 @@
 "use client";
 
 import Button from "@components/UI/Button";
-import Popover from "@components/UI/Popover";
 import { faDiscord, faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import classNames from "classnames";
 import {
     Book,
     BookMarked,
+    ChevronUp,
     CloudFog,
     Code,
     Download,
@@ -17,10 +17,11 @@ import {
     Palette,
     Puzzle,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { BrowseItem, BrowseSection, NavItem } from "@/types";
 
@@ -148,6 +149,7 @@ function NavLink({ item }: { item: NavItem; }) {
             className="flex cursor-pointer items-center hover:bg-neutral-900 py-2 px-3 rounded-xl gap-1 font-medium text-neutral-400 transition-colors hover:text-white"
         >
             {item.text}
+
             {item.external && <ExternalLink size={16} />}
         </Link>
     );
@@ -155,28 +157,91 @@ function NavLink({ item }: { item: NavItem; }) {
 
 export default function Navbar() {
     const pathname = usePathname();
+
     const [showMobileMenu, setShowMobileMenu] = useState(false);
     const [hasScrolled, setHasScrolled] = useState(false);
 
+    const [activeBrowse, setActiveBrowse] = useState<number | null>(null);
+    const [browseDirection, setBrowseDirection] = useState(1);
+    const [popoverLeft, setPopoverLeft] = useState(0);
+
+    const browseNavRef = useRef<HTMLDivElement>(null);
+
+    const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+    const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
     const toggleMobileMenu = (force?: boolean) => {
         const next = force ?? !showMobileMenu;
+
         setShowMobileMenu(next);
+
         document.body.style.overflowY = next ? "hidden" : "auto";
     };
 
-    const handleScroll = () => setHasScrolled(window.scrollY > 0);
+    const openBrowse = (index: number) => {
+        if (closeTimeout.current) {
+            clearTimeout(closeTimeout.current);
+        }
+
+        setActiveBrowse(current => {
+            if (current !== null && current !== index) {
+                setBrowseDirection(index > current ? 1 : -1);
+            }
+
+            return index;
+        });
+
+        const trigger = triggerRefs.current[index];
+
+        if (trigger && browseNavRef.current) {
+            setPopoverLeft(trigger.offsetLeft + trigger.offsetWidth / 2 - 140);
+        }
+    };
+
+    const closeBrowse = () => {
+        if (closeTimeout.current) {
+            clearTimeout(closeTimeout.current);
+        }
+
+        closeTimeout.current = setTimeout(() => {
+            setActiveBrowse(null);
+        }, 150);
+    };
+
+    const cancelClose = () => {
+        if (closeTimeout.current) {
+            clearTimeout(closeTimeout.current);
+        }
+    };
+
+    const handleScroll = () => {
+        setHasScrolled(window.scrollY > 0);
+    };
 
     useEffect(() => {
         window.addEventListener("scroll", handleScroll);
+
         return () => {
             window.removeEventListener("scroll", handleScroll);
+
             document.body.style.overflowY = "auto";
+
+            if (closeTimeout.current) {
+                clearTimeout(closeTimeout.current);
+            }
         };
     }, []);
 
     useEffect(() => {
         setShowMobileMenu(false);
+        setActiveBrowse(null);
+
         document.body.style.overflowY = "auto";
+
+        if (closeTimeout.current) {
+            clearTimeout(closeTimeout.current);
+        }
     }, [pathname]);
 
     const logoSrc =
@@ -264,26 +329,111 @@ export default function Navbar() {
                         Equicord
                     </Link>
 
-                    <hr className="max-lg:hidden border-r h-8 border-neutral-900" />
-
                     <div className="hidden items-center gap-3 lg:flex">
-                        {BrowseSections.map(section => (
-                            <Popover
-                                key={section.category}
-                                trigger={
-                                    <span className="cursor-pointer text-neutral-400 hover:text-white transition-colors font-medium">
-                                        {section.category}
-                                    </span>
-                                }
-                                popoverClass="left-1/2 -translate-x-1/3 w-[240px] p-3"
-                            >
-                                <div className="flex flex-col gap-2">
-                                    {section.items.map(item => (
-                                        <DropdownItem key={item.text} item={item} />
-                                    ))}
-                                </div>
-                            </Popover>
-                        ))}
+                        <div
+                            ref={browseNavRef}
+                            className="relative flex items-center gap-3"
+                            onMouseEnter={cancelClose}
+                            onMouseLeave={closeBrowse}
+                        >
+                            {BrowseSections.map((section, index) => (
+                                <button
+                                    key={section.category}
+                                    ref={el => {
+                                        triggerRefs.current[index] = el;
+                                    }}
+                                    type="button"
+                                    onMouseEnter={() => openBrowse(index)}
+                                    onFocus={() => openBrowse(index)}
+                                    aria-expanded={activeBrowse === index}
+                                    className={classNames(
+                                        "flex cursor-pointer items-center py-2 px-3 rounded-xl gap-1 font-medium transition-colors",
+                                        activeBrowse === index
+                                            ? "bg-neutral-900 text-white"
+                                            : "text-neutral-400 hover:text-white",
+                                    )}
+                                >
+                                    {section.category}
+
+                                    <ChevronUp
+                                        size={16}
+                                        className={classNames(
+                                            "transition-transform duration-200",
+                                            activeBrowse === index && "rotate-180",
+                                        )}
+                                    />
+                                </button>
+                            ))}
+
+                            <AnimatePresence>
+                                {activeBrowse !== null && (
+                                    <motion.div
+                                        key="browse-popover"
+                                        initial={{
+                                            opacity: 0,
+                                            y: -6,
+                                            left: popoverLeft,
+                                        }}
+                                        animate={{
+                                            opacity: 1,
+                                            y: 0,
+                                            left: popoverLeft,
+                                        }}
+                                        exit={{
+                                            opacity: 0,
+                                            y: -6,
+                                        }}
+                                        transition={{
+                                            left: {
+                                                duration: 0.3,
+                                                ease: [0.22, 1, 0.36, 1],
+                                            },
+                                            opacity: {
+                                                duration: 0.15,
+                                            },
+                                            y: {
+                                                duration: 0.2,
+                                            },
+                                        }}
+                                        onMouseEnter={cancelClose}
+                                        onMouseLeave={closeBrowse}
+                                        className="absolute top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-neutral-800 bg-neutral-900 p-3 shadow-lg"
+                                    >
+                                        <AnimatePresence
+                                            mode="popLayout"
+                                            initial={false}
+                                            custom={browseDirection}
+                                        >
+                                            <motion.div
+                                                key={BrowseSections[activeBrowse].category}
+                                                custom={browseDirection}
+                                                initial={{
+                                                    opacity: 0,
+                                                    x: browseDirection * 24,
+                                                }}
+                                                animate={{
+                                                    opacity: 1,
+                                                    x: 0,
+                                                }}
+                                                exit={{
+                                                    opacity: 0,
+                                                    x: browseDirection * -24,
+                                                }}
+                                                transition={{
+                                                    duration: 0.22,
+                                                    ease: [0.22, 1, 0.36, 1],
+                                                }}
+                                                className="flex flex-col gap-2"
+                                            >
+                                                {BrowseSections[activeBrowse].items.map(item => (
+                                                    <DropdownItem key={item.text} item={item} />
+                                                ))}
+                                            </motion.div>
+                                        </AnimatePresence>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
 
                         {NavItems.map(item => (
                             <NavLink key={item.text} item={item} />
