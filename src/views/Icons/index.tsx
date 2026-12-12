@@ -68,6 +68,11 @@ function keyRank(key: string): number {
     return index === -1 ? EQUICORD_KEY_ORDER.length : index;
 }
 
+function formatImageName(name: string): string {
+    return capitalizeWords(splitCamelCase(name))
+        .replace(/\bV\s+(\d+)\b/gi, "v$1");
+}
+
 async function fetchImagesRecursiveInternal(
     jsonUrl: string,
 ): Promise<FolderImages[]> {
@@ -85,7 +90,7 @@ async function fetchImagesRecursiveInternal(
 
         folders.get(folder)!.push(
             ...entries.map(e => ({
-                title: capitalizeWords(splitCamelCase(e.name)),
+                title: formatImageName(e.name),
                 artist: e.artist ? capitalizeArtist(e.artist) : undefined,
                 url: `${Urls.EQUIBORED_RAW_URL}/${e.file}`,
                 holiday: e.holiday ?? HOLIDAY_PATTERN.test(e.name),
@@ -108,7 +113,7 @@ async function fetchImagesRecursive(apiUrl: string): Promise<FolderImages[]> {
                 return data;
             }
         }
-    } catch {}
+    } catch { }
 
     const data = await fetchImagesRecursiveInternal(apiUrl);
 
@@ -117,7 +122,7 @@ async function fetchImagesRecursive(apiUrl: string): Promise<FolderImages[]> {
             CacheKeys.ICONS,
             JSON.stringify({ timestamp: Date.now(), data }),
         );
-    } catch {}
+    } catch { }
 
     return data;
 }
@@ -184,7 +189,7 @@ function IconCard({ title, artist, url }: DisplayImage) {
     );
 }
 
-function CountBadge({ count }: { count: number }) {
+function CountBadge({ count }: { count: number; }) {
     return (
         <span className="px-2.5 py-0.5 rounded-full bg-neutral-800 text-neutral-400 text-sm font-medium">
             {count}
@@ -232,7 +237,7 @@ function FolderSection({
     images,
     heading,
     forceOpen,
-}: FolderImages & { heading?: "h2" | "h3"; forceOpen: boolean }) {
+}: FolderImages & { heading?: "h2" | "h3"; forceOpen: boolean; }) {
     const Heading = heading;
     const regular = images.filter(i => !i.holiday);
     const holidays = images.filter(i => i.holiday);
