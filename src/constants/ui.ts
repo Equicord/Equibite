@@ -8,6 +8,7 @@ export const StatusLabels: Record<string, string> = {
 export const RoleHeaders: Record<string, string> = {
     owner: "text-purple-300",
     team: "text-blue-300",
+    moderator: "text-amber-300",
     helper: "text-green-300",
     artist: "text-pink-300",
 };
