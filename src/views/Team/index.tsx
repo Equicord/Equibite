@@ -237,6 +237,7 @@ export default function Teams() {
                 const allIds = [
                     ...teamData.owners,
                     ...teamData.team,
+                    ...(teamData.moderators ?? []),
                     ...teamData.helpers,
                     ...teamData.artists,
                 ];
@@ -281,6 +282,12 @@ export default function Teams() {
                             userIds={team.team}
                             users={users}
                             colorClass={RoleHeaders.team}
+                        />
+                        <RoleSection
+                            title="Moderators"
+                            userIds={team.moderators ?? []}
+                            users={users}
+                            colorClass={RoleHeaders.moderator}
                         />
                         <RoleSection
                             title="Helpers"
