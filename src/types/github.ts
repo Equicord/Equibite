@@ -11,7 +11,7 @@ export interface Commit {
 export interface Repository {
     name: string
     full_name: string
-    description: string
+    description: string | null
     archived: boolean
     stargazers_count: number
     language: string | null

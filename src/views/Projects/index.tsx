@@ -158,7 +158,7 @@ export default function Projects() {
 
                                         <p className="text-sm font-medium text-neutral-300">
                                             {cleanDescription(
-                                                repo.description,
+                                                repo.description ?? "",
                                             ) || "No description"}
                                         </p>
                                     </div>
