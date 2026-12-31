@@ -13,6 +13,7 @@ import {
     Download,
     DownloadIcon,
     ExternalLink,
+    ListChecks,
     Paintbrush,
     Palette,
     Puzzle,
@@ -34,6 +35,12 @@ const BrowseSections: BrowseSection[] = [
                 text: "Plugins",
                 description: "List of Equicord's third-party plugins",
                 href: "/plugins",
+            },
+            {
+                icon: () => <ListChecks size={20} />,
+                text: "Plugin Quiz",
+                description: "Find plugins that fit you",
+                href: "/quiz",
             },
             {
                 icon: () => <Palette size={20} />,

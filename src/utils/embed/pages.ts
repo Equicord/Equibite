@@ -15,6 +15,10 @@ export const PAGES: Record<string, PageInfo> = {
         title: "Projects",
         description: "Browse the active repositories maintained by the Equicord organisation.",
     },
+    quiz: {
+        title: "Plugin Quiz",
+        description: "Find plugins that fit how you use Discord.",
+    },
     icons: {
         title: "Icon Gallery",
         description: "Browse and download custom Discord icons for Equicord.",

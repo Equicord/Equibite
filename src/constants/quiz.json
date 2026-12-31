@@ -1,0 +1,94 @@
+[
+    {
+        "question": "Are you in voice chats a lot?",
+        "plugins": ["CallTimer", "UserVoiceShow", "VCPanelSettings", "VoiceButtons", "VoiceChatDoubleClick", "VolumeBooster", "WaitForSlot"]
+    },
+    {
+        "question": "Do you stream or watch streams?",
+        "plugins": ["BiggerStreamPreview", "NeverPausePreviews", "StreamerModeOn", "WhosWatching"]
+    },
+    {
+        "question": "Do you send voice messages?",
+        "plugins": ["VoiceDownload", "VoiceMessages", "VoiceMessagesInBackground"]
+    },
+    {
+        "question": "Do you play games while using Discord?",
+        "plugins": ["AutoDNDWhilePlaying", "BetterActivities", "GameActivityToggle"]
+    },
+    {
+        "question": "Are you in many servers?",
+        "plugins": ["BetterFolders", "FolderNotificationSettings", "NewGuildSettings", "ReadAllNotificationsButton", "ServerListIndicators", "ServerSearch"]
+    },
+    {
+        "question": "Do you own or moderate a server?",
+        "plugins": ["BetterBanReasons", "BetterRoleContext", "ClickableRoles", "MemberCount", "MoreUserTags", "PermissionsViewer", "ServerInfo", "ShowTimeoutDuration"]
+    },
+    {
+        "question": "Do you mostly talk in DMs?",
+        "plugins": ["MessagePeek", "MutualGroupDMs", "OnePingPerDM", "PinDMs", "RecentDMSwitcher", "RelationshipNotifier"]
+    },
+    {
+        "question": "Do you get too many notifications?",
+        "plugins": ["NoPendingCount", "NoReplyMention", "NotificationVolume", "SilenceUsers", "StopAutoUnread"]
+    },
+    {
+        "question": "Do you care about privacy?",
+        "plugins": ["AnonymiseFileNames", "BetterSessions", "ClearURLs", "DisableCameras", "SilentTyping"]
+    },
+    {
+        "question": "Do you want to avoid certain people or topics?",
+        "plugins": ["BetterBlockedUsers", "BlockKeywords", "BlurNSFW", "ContentWarning", "IgnoreCalls", "NoBlockedMessages"]
+    },
+    {
+        "question": "Do you want to see deleted and edited messages?",
+        "plugins": ["MessageLogger"]
+    },
+    {
+        "question": "Do you often look for old messages?",
+        "plugins": ["BetterBackreading", "FullSearchContext", "JumpTo", "MessageLinkEmbeds", "SearchFix"]
+    },
+    {
+        "question": "Do you use keyboard shortcuts a lot?",
+        "plugins": ["CommandPalette", "FrequentQuickSwitcher", "QuickReply"]
+    },
+    {
+        "question": "Do you listen to music a lot?",
+        "plugins": ["FixSpotifyEmbeds", "MusicControls", "ShowSongName", "SongLink", "SongSpotlight", "SpotifyShareCommands"]
+    },
+    {
+        "question": "Do you watch YouTube on Discord?",
+        "plugins": ["BetterYouTubeEmbeds", "Dearrow", "PictureInPicture"]
+    },
+    {
+        "question": "Do you use a lot of GIFs and emojis?",
+        "plugins": ["BetterGifPicker", "DragFavoriteEmotes", "FavoriteEmojiFirst", "GifCollections", "GifMaker", "MoreQuickReactions", "WhoReacted"]
+    },
+    {
+        "question": "Do you share a lot of images and files?",
+        "plugins": ["DownloadAllAttachments", "FavoriteAnything", "FixImagesQuality", "ImageZoom", "ReverseImageSearch", "ViewIcons", "ZipPreview"]
+    },
+    {
+        "question": "Do you talk to people in other countries?",
+        "plugins": ["SendTimestamps", "Timezones", "Translate", "UnitConverter"]
+    },
+    {
+        "question": "Do you share code?",
+        "plugins": ["CopyFileContents", "GitHubRepos", "MarkdownTables", "ShikiCodeblocks", "Unindent", "ViewRaw"]
+    },
+    {
+        "question": "Do you like customizing how Discord looks?",
+        "plugins": ["ClientTheme", "CustomFolderIcons", "CustomUserColors", "FontLoader", "RoleColorEverywhere", "ThemeLibrary"]
+    },
+    {
+        "question": "Do you like decorating your profile?",
+        "plugins": ["BetterImageEditor", "Decor", "FakeProfileThemes", "ProfileSets", "StatusPresets", "USRBG"]
+    },
+    {
+        "question": "Do you want Discord to look cleaner?",
+        "plugins": ["CleanChannelName", "CollapsibleUI", "Declutter", "HideChatButtons"]
+    },
+    {
+        "question": "Do you like having fun?",
+        "plugins": ["CursorBuddy", "MoreCommands", "Moyai", "PetPet", "Quoter", "WigglyText"]
+    }
+]
